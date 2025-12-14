@@ -2,7 +2,7 @@
 using System.Net;
 
 namespace MediaSaverEFDemo;
-using HttpContextProcessor = Action<HttpListenerContext>;
+using HttpContextProcessor = Func<HttpListenerContext, Task>;
 
 public struct MethodPrefixKey 
 {
@@ -65,16 +65,12 @@ public static class HttpAsyncServer
         var context = _listener.GetContext();
         try
         {
-            Task t = new Task(() =>
-                _requestProcessors[
+            await _requestProcessors[
                     new MethodPrefixKey
                     {
                         Method = context.Request.HttpMethod,
                         Prefix = context.Request.RawUrl![1..]
-                    }]?.Invoke(context));
-            t.Start();
-
-            await t.WaitAsync(token);
+                    }](context);
         }
         catch (KeyNotFoundException ex)
         {

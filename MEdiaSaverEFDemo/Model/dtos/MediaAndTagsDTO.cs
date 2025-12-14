@@ -1,15 +1,6 @@
-﻿using BenchmarkDotNet.ConsoleArguments.ListBenchmarks;
-using MEdiaSaverEFDemo.Database;
+﻿using MEdiaSaverEFDemo.Database;
 using MEdiaSaverEFDemo.Model;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Storage;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Runtime.InteropServices;
-using System.Text;
-using System.Threading.Tasks;
-using System.Xml.Linq;
 
 namespace MediaSaverEFDemo.Model.dtos;
 
