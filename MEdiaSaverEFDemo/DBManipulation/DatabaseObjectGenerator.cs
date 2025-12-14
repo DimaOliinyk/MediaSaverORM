@@ -7,7 +7,6 @@ public static class DatabaseObjectGenerator
 {
     public static void GenerateMediaInstances(MediaNpgsqlContext db, int entitiesCount, int threadCount = 5) 
     {
-        var randomOffeset = new Random().Next();
         object locker = new();
         for (int i = 1; i < threadCount; i++)
         {
@@ -25,7 +24,7 @@ public static class DatabaseObjectGenerator
                             MediaPath = GenerateNewPath(),
                             ViewsCount = 0,
                             Name = GenerateNewPath(),
-                            Tags = new()
+                            Tags = []
                         };
 
                         db.Media.Add(m);
@@ -40,7 +39,7 @@ public static class DatabaseObjectGenerator
 
     private static int pathCount = new Random().Next();
 
-    public static string GenerateNewPath() =>
+    private static string GenerateNewPath() =>
         $"New Generated Path {pathCount++}";
 
 }
